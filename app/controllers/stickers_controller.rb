@@ -10,7 +10,7 @@ class StickersController < ApplicationController
   end
 
   def personal
-    @pagy, @stickers = pagy(current_user.stickers, page: params[:page])
+    @pagy, @stickers = pagy(current_user.stickers)
     breadcrumb 'Jouw stickers', personal_stickers_path
   end
 

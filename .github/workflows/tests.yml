@@ -1,4 +1,4 @@
-name: Tests
+name: CI
 
 on:
   push:
@@ -8,73 +8,66 @@ on:
     branches:
       - "*"
 
-env:
-  RAILS_ENV: test
-
 jobs:
   test:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        ruby-version: ["3.3.6"]
     env:
-      RAILS_MASTER_KEY: ${{ secrets.RAILS_MASTER_KEY }}
+      RAILS_ENV: test
+      CI: true
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-      - name: Set up ruby
+      - name: Install packages
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y libvips
+
+      - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: ${{ matrix.ruby-version }}
           bundler-cache: true
 
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "lts/*"
-          cache: "yarn"
-
       - name: Set up database
-        run: bundle exec rails db:setup
-
-      - name: Procompile assets
-        run: bundle exec rails assets:precompile NODE_OPTIONS="--openssl-legacy-provider"
+        run: bin/rails db:setup
 
       - name: Run tests
-        run: bundle exec rails test:all
+        run: bin/rails test:all
+
+      - name: Keep screenshots from failed system tests
+        uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: screenshots
+          path: tmp/screenshots
+          if-no-files-found: ignore
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Scan for known vulnerabilities in gems
+        run: bin/bundler-audit check --update
+
+      - name: Scan for common Rails security vulnerabilities
+        run: bin/brakeman --no-pager
+
+      - name: Scan for vulnerabilities in JavaScript dependencies
+        run: bin/importmap audit
 
   rubocop:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        ruby-version: ["3.3.6"]
-
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-      - name: Set up ruby
+      - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: ${{ matrix.ruby-version }}
           bundler-cache: true
 
       - name: Run RuboCop
         continue-on-error: true
-        run: bundle exec rubocop --parallel
-
-  brakeman:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        ruby-version: ["3.3.6"]
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: ${{ matrix.ruby-version }}
-          bundler-cache: true
-
-      - name: Run brakeman
-        continue-on-error: true
-        run: bundle exec brakeman
+        run: bin/rubocop -f github

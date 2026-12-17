@@ -32,9 +32,9 @@ class UsersController < ApplicationController
     breadcrumb @user.name, user_path(@user)
 
     @pagy, @quotes = if current_user.can_view_quotes?
-                       pagy(@user.quotes.ordered, limit: params[:limit] || 25, page: params[:page])
+                       pagy(@user.quotes.ordered, limit: 25, client_limit: 100)
                      else
-                       pagy(Quote.where(user_id: 0), page: params[:page])
+                       pagy(Quote.where(user_id: 0))
                      end
     @missed_drinks = UsersHelper.missed_drinks_for(@user) unless @user.olid?
   end
@@ -121,9 +121,9 @@ class UsersController < ApplicationController
     if @user.update(user_password_params)
       # Sign in the user bypassing validation in case their password changed
       bypass_sign_in(@user)
-      redirect_to
+      redirect_to edit_user_path(@user), notice: "Wachtwoord gewijzigd."
     else
-      render "users/settings/password"
+      render "users/settings/password", status: :unprocessable_entity
     end
   end
 

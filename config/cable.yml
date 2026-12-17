@@ -1,11 +1,9 @@
+# Action Cable is not used by the app; Turbo only needs an adapter to boot.
 development:
-  adapter: redis
-  url: redis://localhost:6379/1
-
-test:
   adapter: async
 
+test:
+  adapter: test
+
 production:
-  adapter: redis
-  url: redis://localhost:6379/1
-  channel_prefix: hamers
+  adapter: async

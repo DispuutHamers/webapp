@@ -2,7 +2,7 @@
   <div class="block">
     <div class="flex items-center px-4 py-4 sm:px-6">
       <div class="min-w-0 flex-1 flex items-center">
-        <div class="flex-grow-0">
+        <div class="grow-0">
           <% if current_user&.active? || !review.user.anonymous? %>
             <%= link_to gravatar_for(review.user, class: "h-12 w-12 rounded-full group-hover:opacity-75", alt: review.user.name), review.user %>
           <% else %>
@@ -15,17 +15,17 @@
               <%= review.description %>
             </p>
             <p class="mt-2 flex items-center text-sm text-gray-500 dark:text-gray-400">
-              <%= heroicon('calendar', class_name: "flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
+              <%= heroicon('calendar', class_name: "shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
               <span class="truncate"><%= review.created_at.strftime("%d-%m-%Y") %></span>
 
               <% if current_user&.active? %>
-                <%= link_to "Wijzig", edit_review_path(review), class: 'ml-2 px-2.5 py-1.5 border border-gray-300 dark:border-gray-700 shadow-sm text-xs font-medium rounded text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-hamers-red-500' %>
-                <%= link_to "Verwijder", review, method: :delete, data: { confirm: 'Weet je het zeker?' }, class: 'ml-1 px-2.5 py-1.5 border border-gray-300 dark:border-gray-700 shadow-sm text-xs font-medium rounded text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-hamers-red-500' %>
+                <%= link_to "Wijzig", edit_review_path(review), class: 'ml-2 px-2.5 py-1.5 border border-gray-300 dark:border-gray-700 shadow-xs text-xs font-medium rounded-sm text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-hidden focus:ring-2 focus:ring-hamers-red-500' %>
+                <%= link_to "Verwijder", review, data: { turbo_method: :delete, turbo_confirm: 'Weet je het zeker?' }, class: 'ml-1 px-2.5 py-1.5 border border-gray-300 dark:border-gray-700 shadow-xs text-xs font-medium rounded-sm text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-hidden focus:ring-2 focus:ring-hamers-red-500' %>
               <% end %>
             </p>
           </div>
         </div>
-        <div class="flex-shrink-0 font-semibold text-lg dark:text-gray-200">
+        <div class="shrink-0 font-semibold text-lg dark:text-gray-200">
           <%= review.rating %>
         </div>
       </div>

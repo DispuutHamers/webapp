@@ -4,7 +4,7 @@ class Quote < ActiveRecord::Base
   belongs_to :user, optional: true
   belongs_to :reporter, optional: true, class_name: "User"
   validates :text, presence: true
-  serialize :text
+  serialize :text, coder: YAML
   validate :reporter_and_user_differ
 
   has_encrypted :text

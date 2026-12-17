@@ -4,7 +4,7 @@ class RecipesController < ApplicationController
   breadcrumb 'Recepten', :recipes_path
 
   def index
-    @pagy, @recipes = pagy(Recipe.all, page: params[:page])
+    @pagy, @recipes = pagy(Recipe.all)
   end
 
   def show

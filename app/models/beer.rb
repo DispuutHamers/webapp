@@ -5,7 +5,7 @@ class Beer < ActiveRecord::Base
   belongs_to :recipe
   belongs_to :chugtype
   has_one_attached :image
-  VALID_PERCENTAGE_REGEX = /\d?\d(\.\d)?/
+  VALID_PERCENTAGE_REGEX = /\A\d{1,2}([.,]\d{1,2})?\s?%?\z/
   validates :percentage, allow_blank: true, format: {with: VALID_PERCENTAGE_REGEX}
 
   scope :random, -> { order('RANDOM()') }

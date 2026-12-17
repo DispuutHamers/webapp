@@ -12,7 +12,7 @@
   Er zijn nog geen vergaderingen.
 <% end %>
 
-<% if @pagy.series.count > 1 %>
+<% if @pagy.last > 1 %>
   <div class="pt-12">
     <%= render 'shared/pagination/default' %>
   </div>

@@ -2,8 +2,8 @@ class Blogitem < ApplicationRecord
   Gutentag::ActiveRecord.call self
   acts_as_paranoid
   has_paper_trail
-  serialize :body
-  serialize :title
+  serialize :body, coder: YAML
+  serialize :title, coder: YAML
   attribute :public, :boolean, default: false
   belongs_to :user
 

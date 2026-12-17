@@ -1,4 +1,4 @@
-<div class="bg-white dark:bg-gray-900 overflow-hidden md:shadow md:rounded-lg hidden md:block md:p-4">
+<div class="bg-white dark:bg-gray-900 overflow-hidden md:shadow-sm md:rounded-lg hidden md:block md:p-4">
   <% if @random_quote %>
     <div class="mb-2">
       <h2 class="text-hamers-red-400 text-xl font-bold mb-4">Citaat van de pagelaad</h2>
@@ -9,10 +9,10 @@
           <% end %>
           <div class="flex-col flex-1 space-y-1">
             <div class="flex flex-col sm:flex-row space-y-1 justify-between self-center">
-              <h3 class="flex-grow font-medium dark:text-gray-200"><%= @random_quote.text %></h3>
+              <h3 class="grow font-medium dark:text-gray-200"><%= @random_quote.text %></h3>
             </div>
             <div class="flex flex-col sm:flex-row text-gray-500 dark:text-gray-400">
-              <div class="flex-grow"><%= @random_quote.name %></div>
+              <div class="grow"><%= @random_quote.name %></div>
               <p><%= time_ago_in_words(@random_quote.created_at) %> geleden.</p>
             </div>
           </div>
@@ -25,15 +25,15 @@
     <h2 class="text-hamers-red-400 text-xl font-bold mb-4">Uitgelicht biertje</h2>
     <div class="flex justify-center h-full">
       <% if @random_beer %>
-        <div class="flex-shrink-0">
+        <div class="shrink-0">
           <% if @random_beer.image.attached? && @random_beer.image.representable? %>
-            <%= image_tag @random_beer.image, class: "h-40 rounded" %>
+            <%= image_tag @random_beer.image, class: "h-40 rounded-sm" %>
           <% else %>
-            <%= image_tag 'beer_splash.jpg', class: "h-40 rounded" %>
+            <%= image_tag 'beer_splash.jpg', class: "h-40 rounded-sm" %>
           <% end %>
         </div>
         <div class="ml-4 w-0 flex-1 items-center h-full">
-          <%= link_to @random_beer, class: "flex-shrink-0 group block h-full" do %>
+          <%= link_to @random_beer, class: "shrink-0 group block h-full" do %>
             <h2 class="align-top font-bold text-xl dark:text-gray-200">
               <%= @random_beer.name %>
             </h2>

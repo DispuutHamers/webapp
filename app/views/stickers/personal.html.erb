@@ -4,7 +4,7 @@
 
 <% content_for :subtitle do %>
   <div class="flex items-center text-sm text-gray-400">
-    <%= heroicon('chip', class_name: "flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
+    <%= heroicon('chip', class_name: "shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
     <%= pluralize current_user.stickers.count, 'sticker', 'stickers', locale: :nl %>
   </div>
 <% end %>
@@ -15,7 +15,7 @@
 
 <div class="flex flex-col">
   <div class="overflow-x-auto align-middle inline-block min-w-full -m-6">
-    <div class="shadow overflow-hidden border-b border-gray-200 dark:border-gray-700 sm:rounded-lg">
+    <div class="shadow-sm overflow-hidden border-b border-gray-200 dark:border-gray-700 sm:rounded-lg">
       <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
         <thead class="bg-gray-50 dark:bg-gray-900">
         <tr>
@@ -40,7 +40,7 @@
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
               <%= link_to "Wijzig", edit_sticker_path(m), class: button_classes %>
-              <%= link_to "Verwijder", m, class: button_classes, method: :delete, data: { confirm: 'Weet je het zeker?' } %>
+              <%= link_to "Verwijder", m, class: button_classes, data: { turbo_method: :delete, turbo_confirm: 'Weet je het zeker?' } %>
             </td>
           </tr>
         <% end %>

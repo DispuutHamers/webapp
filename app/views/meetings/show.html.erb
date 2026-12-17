@@ -4,11 +4,11 @@
 
 <% content_for :subtitle do %>
   <div class="flex items-center text-sm text-gray-400">
-    <%= heroicon('calendar', class_name: "flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
+    <%= heroicon('calendar', class_name: "shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
     <%= @meeting.date.strftime("%d-%m-%Y") %>
   </div>
   <div class="flex items-center text-sm text-gray-400">
-    <%= heroicon('users', class_name: "flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
+    <%= heroicon('users', class_name: "shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
     <%= pluralize @meeting.attendees.count, 'aanwezige', 'aanwezigen', locale: :nl %>
   </div>
 <% end %>
@@ -17,7 +17,7 @@
   <% content_for :options do %>
     <%= link_to "Notuleer", notuleer_meeting_path(@meeting), class: button_classes %>
     <%= link_to "Wijzig", edit_meeting_path(@meeting), class: button_classes %>
-    <%= link_to "Verwijder", @meeting, method: :delete, data: { confirm: 'Weet je het zeker?' }, class: button_classes %>
+    <%= link_to "Verwijder", @meeting, data: { turbo_method: :delete, turbo_confirm: 'Weet je het zeker?' }, class: button_classes %>
   <% end %>
 <% end %>
 

@@ -15,7 +15,7 @@ class DatabaseBackup < ApplicationJob
     filename = "database_backup_#{Time.now.strftime('%Y-%m-%d_%H:%M:%S')}.tar.gz"
     database_file = Google::Apis::DriveV3::File.new(name: filename, parents: ['1fP9MXN2lhypkzaxIYyy7ZHb7e_M1jD5a'])
     temp_file = "#{Rails.root}/tmp/#{filename}"
-    system("tar -czf #{temp_file} -C #{Rails.root}/db .")
+    system("tar", "-czf", temp_file, "-C", Rails.root.join("db").to_s, ".")
     result = drive.create_file(database_file, upload_source: temp_file, supports_team_drives: true)
     File.delete(temp_file) if File.exist?(temp_file)
 

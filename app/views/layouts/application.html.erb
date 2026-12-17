@@ -16,10 +16,11 @@
     <link rel="manifest" href="/img/site.webmanifest">
     <link rel="shortcut icon" href="/img/favicon.ico">
 
-    <%= stylesheet_pack_tag 'application', media: 'all', 'data-turbo-track': 'reload' %>
-    <%= javascript_pack_tag 'application', 'data-turbo-track': 'reload' %>
-
     <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag "tailwind", "trix", "flatpickr", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
   </head>
   <body class="h-full">
     <div class="bg-gray-100 dark:bg-black min-h-screen h-full">
@@ -52,7 +53,7 @@
 
       <main class="-mt-32">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-          <div class="bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow p-6">
+          <div class="bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-sm p-6">
             <%= yield %>
           </div>
         </div>

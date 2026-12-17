@@ -11,7 +11,7 @@ class User < ActiveRecord::Base
                              remember_token unconfirmed_email failed_attempts unlock_token locked_at weight updated_at remember_token password_digest password password_confirmation
                              otp_backup_codes otp_secret consumed_timestep]
   acts_as_paranoid ignore: [:weight]
-  serialize :otp_backup_codes, type: Array
+  serialize :otp_backup_codes, type: Array, coder: YAML
   before_save { self.email = email.downcase }
   attribute :admin, :boolean, default: false
   attribute :anonymous, :boolean
