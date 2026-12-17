@@ -65,6 +65,21 @@
   }
 }
 
+/* Pagination (Pagy series_nav) */
+.pagy.series-nav {
+  @apply inline-flex -space-x-px rounded-md shadow-xs text-sm font-medium;
+
+  a {
+    @apply relative inline-flex items-center px-4 py-2 border border-gray-300 bg-white text-gray-500
+      dark:border-gray-700 dark:bg-gray-900 dark:text-gray-400;
+  }
+  a:first-child { @apply rounded-l-md px-3; }
+  a:last-child { @apply rounded-r-md px-3; }
+  a[href]:hover { @apply bg-gray-50 dark:bg-gray-800; }
+  a[aria-current] { @apply z-10 border-gray-400 bg-gray-100 text-gray-700 dark:border-gray-500 dark:bg-gray-700 dark:text-gray-200; }
+  a[aria-disabled]:not([aria-current]):not([role="separator"]) { @apply cursor-not-allowed opacity-50; }
+}
+
 lexxy-editor.form-control {
   min-height: 300px;
   height: auto;
