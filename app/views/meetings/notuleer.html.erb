@@ -15,7 +15,7 @@
     </div>
   <% end %>
 
-  <%= f.rich_text_area :notes, class: input_classes, data: { action: 'trix-change->autosave#save' } %>
+  <%= f.rich_text_area :notes, class: input_classes, data: { action: 'lexxy:change->autosave#save' } %>
 
   <div class="mt-4">
     <%= f.submit "Opslaan", class: submit_classes %>

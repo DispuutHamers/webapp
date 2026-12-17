@@ -10,6 +10,7 @@ gem "propshaft"
 gem "stimulus-rails"
 gem "tailwindcss-rails"
 gem "turbo-rails"
+gem "lexxy"
 
 # Server and database
 gem "puma"

@@ -65,9 +65,23 @@
   }
 }
 
-trix-editor.form-control {
+lexxy-editor.form-control {
   min-height: 300px;
   height: auto;
+}
+
+/* Rich text editor (Lexxy) colours in dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --lexxy-color-canvas: var(--color-neutral-800);
+    --lexxy-color-text: var(--color-neutral-200);
+    --lexxy-color-text-subtle: var(--color-neutral-400);
+    --lexxy-color-ink-lighter: var(--color-neutral-600);
+    --lexxy-color-ink-lightest: var(--color-neutral-700);
+    --lexxy-color-link: var(--color-sky-400);
+    --lexxy-color-selected: var(--color-neutral-700);
+    --lexxy-color-selected-hover: var(--color-neutral-600);
+  }
 }
 
 .diff { overflow: auto; }
