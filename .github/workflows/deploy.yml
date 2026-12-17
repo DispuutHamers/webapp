@@ -19,7 +19,7 @@ jobs:
 
     steps:
       - name: "📂 Checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with: 
           fetch-depth: 0
 
@@ -42,7 +42,7 @@ jobs:
     needs: deploy
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: honeybadger-io/github-notify-deploy-action@v1
+      - uses: honeybadger-io/github-notify-deploy-action@v2
+        continue-on-error: true # the deploy already happened; don't fail the run on a notification error
         with:
           api_key: ${{ secrets.HONEYBADGER_API_KEY }}
