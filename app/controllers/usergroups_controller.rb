@@ -23,7 +23,7 @@ class UsergroupsController < ApplicationController
     if @usergroup.save
       redirect_to usergroup_path(@usergroup)
     else
-      render 'usergroups/new'
+      render 'usergroups/new', status: :unprocessable_entity
     end
   end
 

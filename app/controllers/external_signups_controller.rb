@@ -17,7 +17,7 @@ class ExternalSignupsController < ApplicationController
     if @external_signup.persisted?
       redirect_to see_you_soon_event_path(invitation_code: @invitation_code)
     else
-      render "external_signups/new"
+      render "external_signups/new", status: :unprocessable_entity
     end
   end
 

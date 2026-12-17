@@ -14,7 +14,7 @@ class ApiKeysController < ApplicationController
 
   def create
     ApiKey.create(user: current_user, name: api_key_params[:name])
-    redirect_to request.referer
+    redirect_back_or_to user_api_keys_path(current_user)
   end
 
   def show

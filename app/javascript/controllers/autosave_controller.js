@@ -1,36 +1,35 @@
-import Rails from "@rails/ujs";
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = [ "form", "status" ]
-
-  connect() {
-    this.timeout  = null
-    this.duration = this.data.get("duration") || 1000
-  }
+  static targets = ["form", "status"]
+  static values = { duration: { type: Number, default: 1000 } }
 
   save() {
     clearTimeout(this.timeout)
 
-    this.timeout = setTimeout(() => {
-      this.statusTarget.textContent = "Saving..."
-      Rails.fire(this.formTarget, 'submit')
-    }, this.duration)
+    this.timeout = setTimeout(async () => {
+      this.setStatus("Saving...")
+      try {
+        const response = await fetch(this.formTarget.action, {
+          method: "POST",
+          body: new FormData(this.formTarget),
+          headers: { Accept: "text/javascript" }
+        })
+        this.setStatus(response.ok ? "Saved!" : "Unable to save!", true)
+      } catch {
+        this.setStatus("Unable to save!", true)
+      }
+    }, this.durationValue)
   }
 
-  success() {
-    this.setStatus("Saved!")
-  }
+  setStatus(message, clear = false) {
+    if (!this.hasStatusTarget) return
 
-  error() {
-    this.setStatus("Unable to save!")
-  }
-
-  setStatus(message) {
     this.statusTarget.textContent = message
+    if (clear) setTimeout(() => { this.statusTarget.textContent = "" }, 2000)
+  }
 
-    this.timeout = setTimeout(() => {
-      this.statusTarget.textContent = ""
-    }, 2000)
+  disconnect() {
+    clearTimeout(this.timeout)
   }
 }

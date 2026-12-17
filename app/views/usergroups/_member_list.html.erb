@@ -4,14 +4,14 @@
       <%= link_to user do %>
         <div class="flex items-center py-5 px-4 hover:bg-gray-50 dark:hover:bg-gray-700">
           <div class="min-w-0 flex-1 flex items-center">
-            <div class="flex-shrink-0">
+            <div class="shrink-0">
               <%= gravatar_for user, class: "h-12 w-12 rounded-full group-hover:opacity-75", alt: user.name %>
             </div>
             <div class="min-w-0 flex-1 px-4 md:grid md:grid-cols-2 md:gap-4">
               <div>
                 <p class="text-sm font-medium text-gray-900 dark:text-gray-200 truncate"><%= user.name %></p>
                 <p class="mt-2 flex items-center text-sm text-gray-500 dark:text-gray-400">
-                  <%= heroicon('mail', style: :solid, class_name: "flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
+                  <%= heroicon('mail', style: :solid, class_name: "shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
                   <span class="truncate"><%= user.email %></span>
                 </p>
               </div>

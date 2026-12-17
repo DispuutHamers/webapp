@@ -15,7 +15,7 @@ class StorageBackup < ApplicationJob
     filename = "storage_backup_#{Time.now.strftime('%Y-%m-%d_%H:%M:%S')}.tar.gz"
     storage_file = Google::Apis::DriveV3::File.new(name: filename, parents: ['1K8x_2ZMNa7J0nZtCLZ_PRY_GCODWmNx-'])
     temp_file = "#{Rails.root}/tmp/#{filename}"
-    system("tar -czf #{temp_file} -C #{Rails.root}/storage .")
+    system("tar", "-czf", temp_file, "-C", Rails.root.join("storage").to_s, ".")
     result = drive.create_file(storage_file, upload_source: temp_file, supports_team_drives: true)
     File.delete(temp_file) if File.exist?(temp_file)
 

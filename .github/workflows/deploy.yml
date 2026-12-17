@@ -19,17 +19,14 @@ jobs:
 
     steps:
       - name: "📂 Checkout"
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with: 
           fetch-depth: 0
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 3.4.1
-
-      - name: Install dependencies
-        run: bundle install
+          bundler-cache: true
 
       - name: Install SSH key
         uses: shimataro/ssh-key-action@v2
@@ -38,14 +35,14 @@ jobs:
           known_hosts: ${{ secrets.KNOWN_HOSTS }}
 
       - name: "🐪 Kamal deploy"
-        run: kamal deploy
+        run: bundle exec kamal deploy
 
   honeybadger:
     name: "🍯 Honeybadger Notify"
     needs: deploy
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v1
-      - uses: honeybadger-io/github-notify-deploy-action@v1
+      - uses: honeybadger-io/github-notify-deploy-action@v2
+        continue-on-error: true # the deploy already happened; don't fail the run on a notification error
         with:
           api_key: ${{ secrets.HONEYBADGER_API_KEY }}

@@ -23,7 +23,7 @@
             <span class="text-sm text-gray-500 dark:text-gray-400 font-medium">
               <%= t.present.name %>
             </span>
-            <% unless t.item_type == "ActionText::RichText" %>
+            <% if StaticPagesController::REVERTABLE_MODELS.include?(t.item_type) %>
               <%= form_for "x", url: "/revert/#{t.item_type}/#{t.item_id}" do |f| %>
                 <%= f.submit "Revert", class: submit_classes %>
               <% end %>

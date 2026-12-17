@@ -1,5 +1,4 @@
 module ApplicationHelper
-  include Pagy::Frontend
 
   def current_user?(user)
     current_user.id == user.id

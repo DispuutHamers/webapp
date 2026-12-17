@@ -4,17 +4,17 @@
 
 <% content_for :subtitle do %>
   <div class="flex items-center text-sm text-gray-400">
-    <%= heroicon('user', class_name: "flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
+    <%= heroicon('user', class_name: "shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
     <%= @leden.count %> leden
   </div>
   <% if @aspiranten.any? %>
     <div class="flex items-center text-sm text-gray-400">
-      <%= heroicon('user-add', class_name: "flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
+      <%= heroicon('user-add', class_name: "shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
       <%= @aspiranten.count %> aspirant(en)
     </div>
   <% end %>
   <div class="flex items-center text-sm text-gray-400">
-    <%= heroicon('academic-cap', class_name: "flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
+    <%= heroicon('academic-cap', class_name: "shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
     <%= @oudelullen.count %> oud-leden
   </div>
 <% end %>
@@ -32,7 +32,7 @@
   <div>
     <div class="sm:hidden">
       <label for="tabs" class="sr-only">Select a tab</label>
-      <select id="tabs" data-action="change->select-tabs#change" data-select-tabs-target="tab" name="tabs" class="block w-full pl-3 pr-10 py-2 text-base border-gray-300 dark:bg-gray-800 dark:text-gray-200 dark:border-gray-700 focus:outline-none focus:ring-hamers-red-500 focus:border-hamers-red-500 sm:text-sm rounded-md">
+      <select id="tabs" data-action="change->select-tabs#change" data-select-tabs-target="tab" name="tabs" class="block w-full pl-3 pr-10 py-2 text-base border-gray-300 dark:bg-gray-800 dark:text-gray-200 dark:border-gray-700 focus:outline-hidden focus:ring-hamers-red-500 focus:border-hamers-red-500 sm:text-sm rounded-md">
         <option value="0">Leden</option>
         <% if @aspiranten.any? %>
           <option value="1">Aspirant-leden</option>

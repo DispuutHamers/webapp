@@ -4,22 +4,22 @@
 
 <% content_for :subtitle do %>
   <div class="flex items-center text-sm text-gray-400">
-    <%= heroicon('clock', class_name: "flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
+    <%= heroicon('clock', class_name: "shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
     <%= @event.date.strftime('%d-%m-%Y %H:%M') %>
     <%= "tot #{@event.end_time.strftime('%d-%m-%Y %H:%M')}" if @event.end_time? %>
   </div>
   <% if @event.location.present? %>
     <div class="flex items-center text-sm text-gray-400">
-      <%= heroicon('location-marker', class_name: "flex-shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
+      <%= heroicon('location-marker', class_name: "shrink-0 mr-1.5 h-5 w-5 text-gray-400") %>
       <%= link_to @event.location, "https://www.google.com/maps/search/?api=1&query=#{@event.location}", target: "_blank" %>
     </div>
   <% end %>
 <% end %>
 
 <% content_for :options do %>
-  <%= link_to "Schop mensen", reminder_path(@event), data: { confirm: "Je gaat alle mensen op onbekend een mail sturen, weet je het zeker?" }, class: button_classes if @event.open? %>
+  <%= link_to "Schop mensen", reminder_path(@event), data: { turbo_confirm: "Je gaat alle mensen op onbekend een mail sturen, weet je het zeker?" }, class: button_classes if @event.open? %>
   <%= link_to "Wijzig", edit_event_path(@event), class: button_classes %>
-  <%= link_to "Verwijder", @event, method: :delete, data: { confirm: 'Weet je het zeker?' }, class: button_classes if @event.can_be_deleted_by?(current_user) %>
+  <%= link_to "Verwijder", @event, data: { turbo_method: :delete, turbo_confirm: 'Weet je het zeker?' }, class: button_classes if @event.can_be_deleted_by?(current_user) %>
 <% end %>
 
 <div class="flex-1 min-w-0 md:flex">
@@ -47,7 +47,7 @@
               <%= f.text_field :reason, placeholder: "Opmerkingen", class: input_classes %>
               <%= f.hidden_field :event_id, value: @event.id %>
               <%= f.submit 'Aanwezig', class: "ml-4 #{submit_classes}" %>
-              <%= f.submit 'Afwezig', class: 'cursor-pointer ml-4 inline-flex items-center px-4 py-2 border border-transparent text-sm font-bold rounded-md shadow-sm text-white dark:text-gray-200 bg-gray-400 dark:bg-gray-700 hover:bg-gray-500 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-gray-500 dark:focus:ring-gray-700' %>
+              <%= f.submit 'Afwezig', class: 'cursor-pointer ml-4 inline-flex items-center px-4 py-2 border border-transparent text-sm font-bold rounded-md shadow-xs text-white dark:text-gray-200 bg-gray-400 dark:bg-gray-700 hover:bg-gray-500 dark:hover:bg-gray-600 focus:outline-hidden focus:ring-2 focus:ring-gray-500 dark:focus:ring-gray-700' %>
             </div>
           <% end %>
           <p class="text-center sm:text-right text-gray-500 dark:text-gray-400 py-2">Inschrijven kan tot <%= (@event.deadline || @event.date).strftime('%d-%m-%Y %H:%M') %></p>
@@ -67,7 +67,7 @@
     </div>
   </div>
 
-  <div class="border-gray-200 dark:border-gray-700 md:flex-shrink-0 md:w-72 md:-my-6 md:border-l md:border-gray-200 md:dark:border-gray-700">
+  <div class="border-gray-200 dark:border-gray-700 md:shrink-0 md:w-72 md:-my-6 md:border-l md:border-gray-200 md:dark:border-gray-700">
     <div class="w-full my-6 md:mx-6 md:pr-6">
       <p class="flex w-full justify-between">
         <span class="font-semibold pb-1 dark:text-gray-100">Aanwezig</span>

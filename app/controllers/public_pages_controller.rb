@@ -21,8 +21,8 @@ class PublicPagesController < ApplicationController
   end
 
   def find_id
-    title = PublicPage.where(id: params[:id]).first.title
-    redirect_to "/#{title}"
+    public_page = PublicPage.find(params[:id])
+    redirect_to "/#{ERB::Util.url_encode(public_page.title)}"
   end
 
   # GET /public_pages/new

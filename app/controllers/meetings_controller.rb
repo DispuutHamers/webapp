@@ -6,7 +6,7 @@ class MeetingsController < ApplicationController
   breadcrumb 'Vergaderingen', :meetings_path
 
   def index
-    @pagy, @meetings = pagy(Meeting.all.order(date: :desc), page: params[:page])
+    @pagy, @meetings = pagy(Meeting.all.order(date: :desc))
   end
 
   def show
@@ -44,7 +44,7 @@ class MeetingsController < ApplicationController
         if @meeting.save
           format.html { redirect_to @meeting, notice: 'Vergadering is geüpdate.' }
         else
-          render :edit
+          render :edit, status: :unprocessable_entity
         end
       elsif params[:commit] == "Annuleren"
         @meeting.drafts.where(user: current_user).take&.destroy
@@ -55,13 +55,13 @@ class MeetingsController < ApplicationController
           if @meeting.save
             redirect_to(@meeting, notice: 'Vergadering is geüpdate.')
           else
-            render :edit
+            render :edit, status: :unprocessable_entity
           end
         end
       elsif @meeting.save_draft(current_user)
-        format.js
+        format.js { head :no_content }
       else
-        format.html { render :notuleer }
+        format.html { render :notuleer, status: :unprocessable_entity }
         format.js { head :unprocessable_entity }
       end
     end

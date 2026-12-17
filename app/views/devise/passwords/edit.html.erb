@@ -4,7 +4,7 @@
 
 <%= render layout: 'layouts/small_width' do %>
   <%= form_for(resource, as: resource_name, url: password_path(resource_name), html: {method: :put}) do |f| %>
-    <%= devise_error_messages! %>
+    <%= render "devise/shared/error_messages", resource: resource %>
     <%= f.hidden_field :reset_password_token %>
     <div class="input-group">
       <span class="input-group-addon"><i class="fa fa-key"></i></span>

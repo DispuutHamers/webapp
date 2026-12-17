@@ -35,7 +35,7 @@ class BlogitemsController < ApplicationController
     if @item.save
       redirect_to @item
     else
-      render 'new'
+      render 'new', status: :unprocessable_entity
     end
   end
 

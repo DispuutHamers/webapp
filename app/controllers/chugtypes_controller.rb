@@ -4,11 +4,11 @@ class ChugtypesController < ApplicationController
   breadcrumb 'Ad-categorieën', :chugtypes_path
 
   def index
-    @pagy, @chugtypes = pagy(Chugtype.all.order('name ASC'), page: params[:page])
+    @pagy, @chugtypes = pagy(Chugtype.all.order('name ASC'))
   end
 
   def show
-    @pagy, @chugs_all_newest = pagy(Chug.newest(@chugtype), limit: params[:limit] || 10, page: params[:page])
+    @pagy, @chugs_all_newest = pagy(Chug.newest(@chugtype), limit: 10, client_limit: 100)
     @chugs_unique = Chug.unique_not_extern(@chugtype) + Chug.extern(@chugtype)
     @chugs_unique_sorted = @chugs_unique.sort_by { |chug| [chug.time] }
     breadcrumb @chugtype.name, chugtype_path(@chugtype)

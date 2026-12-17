@@ -1,7 +1,7 @@
 <turbo-frame id="beer_table">
   <% if @beers.any? %>
     <div class="flex flex-col -m-6">
-      <div class="shadow overflow-hidden border-b border-gray-200 dark:border-gray-700 sm:rounded-lg">
+      <div class="shadow-sm overflow-hidden border-b border-gray-200 dark:border-gray-700 sm:rounded-lg">
         <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
           <thead class="bg-gray-100 dark:bg-black">
           <tr>
@@ -41,7 +41,7 @@
                             data-popover-translate-x="0"
                             data-popover-translate-y="15%">
                         <%= current_user&.reviews&.find_by(beer: beer)&.rating %>
-                        <div class="content hidden absolute bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded p-3" data-popover-target="content">
+                        <div class="content hidden absolute bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 rounded-sm p-3" data-popover-target="content">
                           Het cijfer dat jij dit biertje hebt gegeven.
                         </div>
                       </span>
@@ -74,7 +74,7 @@
               </td>
               <td class="pr-6 whitespace-nowrap text-right text-sm font-medium">
                 <%= link_to beer, class: "float-right" do %>
-                  <%= heroicon('chevron-right', class_name: "flex-shrink-0 h-5 w-5 text-gray-400") %>
+                  <%= heroicon('chevron-right', class_name: "shrink-0 h-5 w-5 text-gray-400") %>
                 <% end %>
               </td>
             </tr>
@@ -82,7 +82,7 @@
           </tbody>
         </table>
 
-        <%= render 'shared/pagination/table' %>
+        <%= render 'shared/pagination/default' %>
 
       </div>
     </div>

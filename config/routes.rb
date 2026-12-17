@@ -1,4 +1,7 @@
-Hamers::Application.routes.draw do
+Rails.application.routes.draw do
+  # Must stay above the catch-all public page route.
+  get "up" => "rails/health#show", as: :rails_health_check
+
   use_doorkeeper
   get 'privacy' => 'static_pages#privacy'
   get 'activate_account' => 'static_pages#activate_account', as: "activate_account"

@@ -3,6 +3,10 @@ require File.expand_path('../../config/environment', __FILE__)
 require 'rails/test_help'
 require 'capybara'
 
+# shoulda-context 2.0 patches Rails::TestUnitReporter#format_rerun_snippet with code that calls
+# an instance-level `executable`, which Rails 8.1 no longer has. Remove once shoulda-context is fixed.
+Rails::TestUnitReporter.define_method(:executable) { self.class.executable }
+
 class ActionController::TestCase
   include Devise::Test::ControllerHelpers
 end
