@@ -65,7 +65,6 @@
   }
 }
 
-/* Pagination (Pagy series_nav) */
 .pagy.series-nav {
   @apply inline-flex -space-x-px rounded-md shadow-xs text-sm font-medium;
 
@@ -85,7 +84,6 @@ lexxy-editor.form-control {
   height: auto;
 }
 
-/* Rich text editor (Lexxy) colours in dark mode */
 @media (prefers-color-scheme: dark) {
   :root {
     --lexxy-color-canvas: var(--color-neutral-800);
@@ -112,7 +110,6 @@ lexxy-editor.form-control {
 .diff li.diff-comment { display: none; }
 .diff li.diff-block-info { background: none repeat scroll 0 0 gray; }
 
-/* Chugs podium */
 .gravatar { width: 70px; height: 72px; }
 
 .gold-gravatar { margin-top: 23px; margin-left: 134px; }

@@ -4,7 +4,6 @@ ruby file: ".ruby-version"
 
 gem "rails", "~> 8.1.0"
 
-# Asset pipeline, JavaScript and CSS (no Node required)
 gem "importmap-rails"
 gem "propshaft"
 gem "stimulus-rails"
@@ -12,19 +11,16 @@ gem "tailwindcss-rails"
 gem "turbo-rails"
 gem "lexxy"
 
-# Server and database
 gem "puma"
 gem "sqlite3"
 gem "bootsnap", require: false
 
-# Authentication and authorization
 gem "devise"
 gem "devise_invitable", "~> 2.0" # 3.x moves invitations to a new table and changes the invite flow
 gem "devise-two-factor"
 gem "doorkeeper"
 gem "doorkeeper-i18n"
 
-# Models
 gem "active_storage_validations"
 gem "gutentag"
 gem "image_processing"
@@ -34,7 +30,6 @@ gem "paper_trail"
 gem "paranoia"
 gem "ransack"
 
-# Views and helpers
 gem "diffy"
 gem "icalendar"
 gem "loaf"
@@ -43,7 +38,6 @@ gem "rails-i18n"
 gem "rails_heroicons"
 gem "rqrcode"
 
-# Integrations and operations
 gem "google-apis-drive_v3"
 gem "kamal", require: false
 gem "tzinfo-data", platforms: %i[windows jruby]

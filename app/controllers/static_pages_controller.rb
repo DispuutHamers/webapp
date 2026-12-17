@@ -3,7 +3,7 @@ class StaticPagesController < ApplicationController
   before_action :lid?, only: %i[trail revert]
   layout 'application_public', except: :trail
 
-  # Versioned models a member may roll back from the trail page. User is deliberately excluded.
+  # User is deliberately excluded.
   REVERTABLE_MODELS = %w[Beer Blogitem Chug Chugtype Event Meeting News PublicPage Quote Review Signup Sticker
                          Usergroup].freeze
 

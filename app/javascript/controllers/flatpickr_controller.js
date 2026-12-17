@@ -1,8 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 import flatpickr from "flatpickr"
 
-// Date/time picker. Options come from data-flatpickr-* attributes, e.g.
-// data-flatpickr-date-format="d-m-Y H:i" data-flatpickr-enable-time="true"
+// Options come from data-flatpickr-* attributes, e.g. data-flatpickr-date-format="d-m-Y H:i" data-flatpickr-enable-time="true"
 export default class extends Controller {
   connect() {
     const options = {}

@@ -1,6 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
 
-// Saves a draft of the form in the background while typing.
 export default class extends Controller {
   static targets = ["form", "status"]
   static values = { duration: { type: Number, default: 1000 } }

@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  # Health check for kamal-proxy; must stay above the catch-all public page route.
+  # Must stay above the catch-all public page route.
   get "up" => "rails/health#show", as: :rails_health_check
 
   use_doorkeeper
