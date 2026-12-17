@@ -27,7 +27,7 @@ gem "doorkeeper-i18n"
 gem "active_storage_validations"
 gem "gutentag"
 gem "image_processing"
-gem "ruby-vips" # image_processing 2 no longer depends on it; Active Storage variants use vips
+gem "ruby-vips", require: false # loaded by image_processing when variants are made; image_processing 2 no longer depends on it
 gem "lockbox"
 gem "paper_trail"
 gem "paranoia"
